@@ -1,83 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { JetBrains_Mono, Onest } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import Cursor from "./components/Cursor";
 import "./globals.css";
 
-const cabinet = localFont({
-  src: "../public/fonts/CabinetGrotesk-Variable.woff2",
-  variable: "--font-sans",
-  weight: "100 900",
-  display: "swap",
-  preload: true,
-});
-
-const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
 const BASE_URL = "https://kjustin.me";
+const TITLE = "Justin Kim — Full-stack web developer in New Jersey";
+const DESCRIPTION =
+  "I build websites, web apps, online stores and CMS sites for real people: KPSAUSA, ChessMate, Bin Clean and the LHS Chess Club.";
 
 export const viewport: Viewport = {
-  themeColor: "#070707",
+  themeColor: "#0e0f10",
   colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: {
-    default: "Justin Kim — Full Stack Developer",
-    template: "%s | Justin Kim",
-  },
-  description:
-    "Full Stack Developer specializing in Next.js, TypeScript, and React. Building polished web applications and interactive experiences.",
-  keywords: [
-    "Justin Kim",
-    "Full Stack Developer",
-    "Web Developer",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Portfolio",
-  ],
+  title: { default: TITLE, template: "%s | Justin Kim" },
+  description: DESCRIPTION,
+  keywords: ["Justin Kim", "Full Stack Developer", "Web Developer", "New Jersey", "Next.js", "React", "TypeScript", "Portfolio"],
   authors: [{ name: "Justin Kim", url: BASE_URL }],
   creator: "Justin Kim",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: BASE_URL,
-    siteName: "Justin Kim",
-    title: "Justin Kim — Full Stack Developer",
-    description:
-      "Full Stack Developer specializing in Next.js, TypeScript, and React. Building polished web applications and interactive experiences.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Justin Kim — Full Stack Developer",
-    description:
-      "Full Stack Developer specializing in Next.js, TypeScript, and React. Building polished web applications and interactive experiences.",
-    creator: "@DevDesignJustin",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  icons: {
-    icon: "/kjustin.svg",
-    shortcut: "/kjustin.svg",
-  },
-  alternates: {
-    canonical: BASE_URL,
-  },
+  openGraph: { type: "website", locale: "en_US", url: BASE_URL, siteName: "Justin Kim", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, creator: "@DevDesignJustin" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  icons: { icon: "/kjustin.svg", shortcut: "/kjustin.svg" },
+  alternates: { canonical: BASE_URL },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cabinet.variable} ${mono.variable} antialiased`}>
+    <html lang="en" className={`${onest.variable} ${mono.variable} antialiased`}>
       <body>
-        <Cursor />
         {children}
         <Analytics />
       </body>

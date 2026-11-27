@@ -1,62 +1,26 @@
 @import "tailwindcss";
+@import "./dial.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Dial tokens, available as Tailwind utilities (bg-ink, text-acc, font-mono, …) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --color-acc: #2b70ea;
+  --color-acc-t: #5a94ff;
+  --color-bg: #0e0f10;
+  --color-bg2: #17181a;
+  --color-ink: #ebe9e4;
+  --color-mute: #9d9b95;
+  --color-inv: #ebe9e4;
+  --color-inv-ink: #0e0f10;
+  --font-sans: var(--font-onest), "Onest", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 }
 
-html,
-body {
-  background: var(--background);
-  color: var(--foreground);
-  cursor: none;
+html {
+  background: #0e0f10;
+  color-scheme: dark;
   scrollbar-gutter: stable;
 }
 
-* {
-  cursor: none !important;
-}
-
-@media (pointer: coarse) {
-  html, body, * {
-    cursor: auto !important;
-  }
-}
-
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-@keyframes sparkle-pop {
-  0%   { transform: translate(-50%,-50%) scale(0); opacity: 1; }
-  50%  { transform: translate(-50%,-50%) scale(1.4); opacity: 0.8; }
-  100% { transform: translate(-50%,-50%) scale(0); opacity: 0; }
-}
-@keyframes confetti-fly {
-  to { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity: 0; }
-}
-@keyframes slide-up {
-  from { transform: translateY(110%); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
-}
-@keyframes blink-cursor {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
 body {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #0e0f10;
 }
